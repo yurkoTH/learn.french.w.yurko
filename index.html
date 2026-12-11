@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn French with Yurko · A1</title>
+<meta name="description" content="A1 French course following the book's 18 lessons, with write-in exercises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbeea0,#17193d);--card:light-dark(#fffdf3,#22254f);--ink:light-dark(#1b1f5e,#f3efd6);--muted:light-dark(#5a5d80,#b9b8cf);--olive:light-dark(#646a3c,#a7ae72);--org:light-dark(#c8502c,#ff8a63);--ok:light-dark(#2f7d3a,#7fd08a);--warn:light-dark(#a8670a,#f2b84b);--bad:light-dark(#c2332b,#ff7d74);--line:light-dark(#e7e1c4,#383b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.chip,.num{font-family:Lexend,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;font-family:Lexend,sans-serif;font-weight:700;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 20px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header{background:var(--olive);color:#fffdf3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font:800 20px Lexend,sans-serif;text-decoration:none}
+.brand span{opacity:.75;font-weight:500}
+nav a{text-decoration:none;font-weight:700;margin-left:16px}
+
+/* hero */
+.hero{padding:40px 0 10px}
+.hero h1{font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+
+/* sommaire */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:26px 0 48px}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;text-decoration:none;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--olive)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.num{font-weight:800;font-size:22px;color:var(--org)}
+.pg{font-size:13px;color:var(--muted)}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.badge{align-self:flex-start;font:700 12px Lexend,sans-serif;border-radius:99px;padding:3px 10px;background:var(--olive);color:#fffdf3}
+.badge.soon{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+.card.final{background:var(--ink);color:var(--bg)}
+.card.final p,.card.final .pg{color:inherit;opacity:.8}
+
+/* lesson */
+.back{display:inline-block;margin:24px 0 0;font-weight:700;text-decoration:none;color:var(--olive)}
+.lesson h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:8px 0 16px;font-weight:800}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chip{font-size:14px;font-weight:500;border-radius:99px;padding:6px 12px;background:var(--card);border:1.5px solid var(--line)}
+.chip.has{border-color:var(--olive);background:var(--olive);color:#fffdf3}
+.empty{background:var(--card);border-radius:20px;padding:22px;margin-bottom:48px}
+.empty h2{margin:0 0 6px;font-size:22px}
+.empty p{margin:0;color:var(--muted)}
+.extabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.extab{background:transparent;color:var(--olive);border:2px solid var(--olive)}
+.extab[aria-pressed=true]{background:var(--olive);color:#fffdf3}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar label{font-weight:700;color:var(--muted);font-size:15px}
+select{font:16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.new{background:var(--org);color:#fff}
+.best{font-size:14px;color:var(--muted)}
+
+.score{display:none;margin:18px 0 0;background:var(--card);border-radius:20px;padding:18px 22px;align-items:center;gap:18px;flex-wrap:wrap}
+.score.on{display:flex}
+.big{font:800 44px/1 Lexend,sans-serif;color:var(--org)}
+.meter{flex:1 1 200px;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .5s}
+
+ol.qs{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+ol.qs li{background:var(--card);border-radius:18px;padding:14px 16px;border:2px solid transparent}
+.q{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.q .n{font:700 13px Lexend,sans-serif;color:var(--muted)}
+.q .p{font-weight:700}
+.q .p b{font:800 26px Lexend,sans-serif;color:var(--org)}
+.h{font-size:14px;color:var(--muted)}
+ol.qs input{width:100%;font:16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 12px}
+.fb{font-size:15px;margin-top:6px}
+li.ok{border-color:var(--ok)}li.ok .fb{color:var(--ok)}
+li.near{border-color:var(--warn)}li.near .fb{color:var(--warn)}
+li.no{border-color:var(--bad)}li.no .fb{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+.check{background:var(--ink);color:var(--bg)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.notes{background:var(--card);border-radius:20px;padding:20px 22px;margin-bottom:48px}
+.notes h2{margin:0 0 6px;font-size:22px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+
+/* pronunciation */
+.say{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--bg);color:var(--org);display:inline-grid;place-items:center;vertical-align:middle}
+.say svg{width:22px;height:22px}
+.say.on{background:var(--org);color:#fff}
+.q{align-items:center}.q .p{flex:1}
+[data-say]:not(.say){cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+[data-say]:not(.say):hover{color:var(--org)}
+.chip[data-say]{text-decoration:none}
+.slow{background:transparent;color:#fffdf3;border:2px solid #fffdf3;min-height:36px;padding:0 14px;font-size:14px;margin-left:16px}
+.slow[aria-pressed=true]{background:#fffdf3;color:var(--olive)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:8px 0}
+.warnbox{background:var(--card);border:2px solid var(--warn);border-radius:16px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+.nosound .say,.nosound .slow{display:none}
+.nosound [data-say]{text-decoration:none;cursor:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#">Learn French with Yurko <span>· A1</span></a><nav><a href="#">Sommaire</a><a href="#test-final">Test final</a><button class="slow" id="slow" aria-pressed="false" title="Read French more slowly">Lent</button></nav></div></header>
+<main id="app" class="wrap"></main>
+<footer class="wrap"><p>Les exercices suivent le sommaire du livre (leçons 1 à 18).</p>
+<details><summary><b>The voice sounds robotic?</b> Install the better version of Thomas</summary>
+<ul>
+<li><b>iPhone / iPad:</b> Settings → Accessibility → Spoken Content → Voices → French (France) → <i>Thomas</i> → download the <b>Premium</b> or <b>Enhanced</b> version, then reload this page.</li>
+<li><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices → French → <i>Thomas</i> (Premium or Enhanced).</li>
+</ul></details></footer>
+
+<script>
+{
+/* =========================================================
+   1. LE SOMMAIRE: one entry per lesson, same order as the book.
+      To add exercises to a lesson, add them in EXERCISES below
+      using the lesson number as the key.
+   ========================================================= */
+const LESSONS=[
+ {n:1,p:8,t:["la musique de la langue","l'alphabet","la lettre E","les accents","se présenter / saluer","le verbe ÊTRE"]},
+ {n:2,p:21,t:["les règles de lecture","les voyelles nasales","c'est / ce sont","les adjectifs possessifs","ma famille"]},
+ {n:3,p:39,t:["les règles de lecture [consonnes]","le verbe AVOIR","l'âge","les jours de la semaine","les mois de l'année","la date","l'anniversaire"]},
+ {n:4,p:53,t:["les verbes du 1er groupe","les prépositions + pays / villes / lieux","l'article contracté avec À","la préposition CHEZ","les pays, les langues, les nationalités","le virelangue"]},
+ {n:5,p:69,t:["les adjectifs démonstratifs","le féminin des adjectifs","la place des adjectifs"]},
+ {n:6,p:83,t:["la négation","les goûts","les verbes AIMER, ADORER, DÉTESTER, PRÉFÉRER","les loisirs","le verbe JOUER","l'article contracté avec DE","le verbe FAIRE"]},
+ {n:7,p:97,t:["l'interrogation","les mots interrogatifs","comment répondre en français","les nombres de 30 à 70"]},
+ {n:8,p:113,t:["IL Y A","la formation du pluriel","l'article indéfini / défini","l'éducation","les professions"]},
+ {n:9,p:134,t:["l'article partitif","les achats","l'alimentation","le verbe PRENDRE + repas","les commerces"]},
+ {n:10,p:159,t:["les verbes pronominaux","la routine quotidienne","l'heure"]},
+ {n:11,p:173,t:["TOUT et ses formes","la régularité","les émotions","la météo"]},
+ {n:12,p:189,t:["les verbes du 2e groupe","l'aspect physique","les parties du corps","avoir mal"]},
+ {n:13,p:203,t:["les lieux de la ville","indiquer un itinéraire","les prépositions de lieu"]},
+ {n:14,p:216,t:["les voyages","le transport","le verbe PRENDRE + transport","écrire une lettre / carte postale"]},
+ {n:15,p:228,t:["réserver un hôtel / appartement","le verbe VENIR","les verbes construits à partir de VENIR et PRENDRE"]},
+ {n:16,p:242,t:["les pronoms toniques","les prépositions temporelles","les verbes VOULOIR et POUVOIR","si"]},
+ {n:17,p:262,t:["le lexique d'amour et d'amitié","les nombres de 70 à ∞"]},
+ {n:18,p:278,t:["les verbes LIRE, DIRE, ÉCRIRE","DIRE vs PARLER","le pronom ON"]}
+];
+
+/* ---------- helpers for numbers ---------- */
+const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+const T={20:'vingt',30:'trente',40:'quarante',50:'cinquante',60:'soixante'};
+function b100(n,noS){
+  if(n<17)return U[n];
+  if(n<20)return'dix-'+U[n-10];
+  if(n<70){const d=n-n%10,r=n%10;return T[d]+(r===0?'':r===1?' et un':'-'+U[r])}
+  if(n<80)return n===71?'soixante et onze':'soixante-'+b100(n-60);
+  return n===80?(noS?'quatre-vingt':'quatre-vingts'):'quatre-vingt-'+b100(n-80);
+}
+function b1000(n,noS){
+  const c=Math.floor(n/100),r=n%100;let s='';
+  if(c===1)s='cent';else if(c>1)s=U[c]+' cent'+(r===0&&!noS?'s':'');
+  if(r)s+=(s?' ':'')+b100(r,noS);
+  return s;
+}
+function fr(n){
+  if(n===0)return'zéro';
+  const parts=[],bi=Math.floor(n/1e9),mi=Math.floor(n%1e9/1e6),k=Math.floor(n%1e6/1e3),r=n%1e3;
+  if(bi)parts.push(b1000(bi)+(bi>1?' milliards':' milliard'));
+  if(mi)parts.push(b1000(mi)+(mi>1?' millions':' million'));
+  if(k)parts.push(k===1?'mille':b1000(k,true)+' mille');
+  if(r)parts.push(b1000(r));
+  return parts.join(' ');
+}
+const fmt=n=>n.toLocaleString('fr-FR').replace(/[  ]/g,' ');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// 1990 reform: hyphens everywhere is also correct
+const reform=w=>w.replace(/ /g,'-');
+// s = French read aloud for the question, f = French read aloud with the answer
+const toWords=ns=>ns.map(n=>({p:`<b>${fmt(n)}</b>`,h:'Écris le nombre en lettres',a:fr(n),alt:[reform(fr(n))],s:fr(n),f:fr(n)}));
+const toDigits=ns=>ns.map(n=>({p:esc(fr(n)),h:'Écris le nombre en chiffres',a:fmt(n),d:1,s:fr(n),f:fr(n)}));
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const BIG=[100,200,300,400,500,1000,2000,10000,100000,1000000,1000000000];
+const big=()=>[...BIG,...Array.from({length:12},()=>rnd(70,99)),...Array.from({length:6},()=>rnd(101,999)),...Array.from({length:4},()=>rnd(1001,9999))];
+
+/* ---------- countries (leçon 4) ---------- */
+// [from, he-name, she-name, masc, fem, language|null, "in" phrase]
+const C=[["de France","Paul","Léa","français","française","français","En France"],["d'Angleterre","Tom","Emma","anglais","anglaise","anglais","En Angleterre"],["d'Espagne","Pablo","Lucía","espagnol","espagnole","espagnol","En Espagne"],["d'Italie","Marco","Giulia","italien","italienne","italien","En Italie"],["d'Allemagne","Lukas","Anna","allemand","allemande","allemand","En Allemagne"],["du Portugal","João","Inês","portugais","portugaise","portugais","Au Portugal"],["de Chine","Wei","Mei","chinois","chinoise","chinois","En Chine"],["du Japon","Kenji","Yuki","japonais","japonaise","japonais","Au Japon"],["de Russie","Ivan","Olga","russe","russe","russe","En Russie"],["d'Ukraine","Yuriy","Oksana","ukrainien","ukrainienne","ukrainien","En Ukraine"],["de Pologne","Piotr","Kasia","polonais","polonaise","polonais","En Pologne"],["des États-Unis","Jake","Ashley","américain","américaine","anglais","Aux États-Unis"],["du Canada","Liam","Chloé","canadien","canadienne",null,"Au Canada"],["du Mexique","Diego","Sofía","mexicain","mexicaine","espagnol","Au Mexique"],["du Brésil","Pedro","Ana","brésilien","brésilienne","portugais","Au Brésil"],["du Maroc","Youssef","Salma","marocain","marocaine","arabe","Au Maroc"],["de Grèce","Nikos","Eleni","grec","grecque","grec","En Grèce"],["de Turquie","Emre","Elif","turc","turque","turc","En Turquie"],["de Corée","Min-jun","Ji-woo","coréen","coréenne","coréen","En Corée"],["des Pays-Bas","Daan","Sanne","néerlandais","néerlandaise","néerlandais","Aux Pays-Bas"],["de Belgique","Lucas","Manon","belge","belge",null,"En Belgique"],["de Suisse","Noah","Mia","suisse","suisse",null,"En Suisse"],["d'Irlande","Seán","Aoife","irlandais","irlandaise",null,"En Irlande"],["d'Inde","Arjun","Priya","indien","indienne",null,"En Inde"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* =========================================================
+   2. EXERCISES, keyed by lesson number.
+      Each exercise: {id, title, topic (must match a topic above), make:()=>[questions]}
+      A question: {p: prompt (HTML), h: hint, a: answer, alt:[other accepted answers], d:1 for digit answers, lc:1 to require a small letter}
+   ========================================================= */
+const EXERCISES={
+ 3:[
+  {id:'n0-29-w',title:'0 à 29 : chiffres → lettres',topic:"l'âge",make:()=>toWords(range(0,29))},
+  {id:'n0-29-d',title:'0 à 29 : lettres → chiffres',topic:"l'âge",make:()=>toDigits(range(0,29))}
+ ],
+ 4:[
+  {id:'nat',title:'Nationalités',topic:'les pays, les langues, les nationalités',make:()=>C.flatMap(([f,m,w,he,she])=>[
+    {p:`${esc(m)} vient ${esc(f)}. Il est…`,h:'nationalité (masculin)',a:he,lc:1,s:`${m} vient ${f}. Il est…`,f:`${m} vient ${f}. Il est ${he}.`},
+    {p:`${esc(w)} vient ${esc(f)}. Elle est…`,h:'nationalité (féminin)',a:she,lc:1,s:`${w} vient ${f}. Elle est…`,f:`${w} vient ${f}. Elle est ${she}.`}])},
+  {id:'lang',title:'Langues',topic:'les pays, les langues, les nationalités',make:()=>C.filter(c=>c[5]).map(c=>({p:`${esc(c[6])}, on parle…`,h:'la langue',a:c[5],lc:1,s:`${c[6]}, on parle…`,f:`${c[6]}, on parle ${c[5]}.`}))},
+  {id:'prep',title:'En, au ou aux ?',topic:'les prépositions + pays / villes / lieux',make:()=>C.map(c=>{const [w,...rest]=c[6].split(' ');return{p:`J'habite ___ ${esc(rest.join(' '))}.`,h:'en / au / aux',a:w.toLowerCase(),s:rest.join(' '),f:`J'habite ${w.toLowerCase()} ${rest.join(' ')}.`}})}
+ ],
+ 7:[
+  {id:'n30-70-w',title:'30 à 70 : chiffres → lettres',topic:'les nombres de 30 à 70',make:()=>toWords(range(30,70))},
+  {id:'n30-70-d',title:'30 à 70 : lettres → chiffres',topic:'les nombres de 30 à 70',make:()=>toDigits(range(30,70))}
+ ],
+ 17:[
+  {id:'n70-w',title:'70 à ∞ : chiffres → lettres',topic:'les nombres de 70 à ∞',make:()=>toWords(big())},
+  {id:'n70-d',title:'70 à ∞ : lettres → chiffres',topic:'les nombres de 70 à ∞',make:()=>toDigits(big())}
+ ]
+};
+
+/* short reminders shown under a lesson's exercises */
+const NOTES={
+ 4:["Nationalities take a small letter after <i>être</i>: <i>il est russe</i>. With a capital they are nouns: <i>un Russe</i>.","Feminine usually adds <b>-e</b>. Watch <b>-ien → -ienne</b>, <b>-éen → -éenne</b>, <b>grec → grecque</b>, <b>turc → turque</b>. Words ending in -e don't change.","Languages are masculine and lowercase: <i>le portugais</i>, <i>elle parle coréen</i>.","Feminine country → <b>en</b> (en France), masculine → <b>au</b> (au Japon), plural → <b>aux</b> (aux États-Unis)."],
+ 3:["21, 31, 41… use <b>et</b>: <i>vingt et un</i>. 22–29 use a hyphen: <i>vingt-deux</i>."],
+ 7:["<i>Trente et un, quarante et un…</i> but <i>trente-deux, quarante-trois</i>.","70 = <i>soixante-dix</i> (60 + 10), 71 = <i>soixante et onze</i>."],
+ 17:["80 = <i>quatre-vingts</i> (with s), but <i>quatre-vingt-un</i> (no s when something follows).","<i>Deux cents</i> takes an s, <i>deux cent un</i> doesn't. <i>Mille</i> never takes an s.","Hyphens everywhere (<i>vingt-et-un</i>, <i>deux-cents</i>) are also correct since the 1990 spelling reform."]
+};
+
+/* =========================================================
+   3. ENGINE (no need to edit below to add content)
+   ========================================================= */
+const app=document.getElementById('app');
+const store={get(k){try{return JSON.parse(localStorage.getItem('lfy:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('lfy:'+k,JSON.stringify(v))}catch(e){}}};
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+const allEx=()=>Object.values(EXERCISES).flat();
+const FINAL={id:'final',title:'Test final',make:()=>allEx().flatMap(e=>e.make())};
+
+function grade(q,v){
+  if(q.d){const d=v.replace(/[\s.,]/g,'');return[d&&d===q.a.replace(/ /g,'')?'ok':'no']}
+  const raw=v.trim(),x=norm(v);if(!x)return['no'];
+  const all=[q.a,...(q.alt||[])].map(norm);
+  if(all.includes(x))return q.lc&&raw[0]!==raw[0].toLowerCase()?['near','petite lettre : ']:['ok'];
+  const loose=s=>strip(s).replace(/[-\s]+/g,' ');
+  if(all.some(a=>loose(a)===loose(x)))return['near','accents / tirets : '];
+  return['no'];
+}
+
+function home(){
+  document.title='Learn French with Yurko · A1';
+  app.innerHTML=`<section class="hero"><h1>Sommaire</h1><p>Les 18 leçons du livre, dans le même ordre. Open a lesson to see its topics and practise the ones that have exercises.</p></section>
+  <div class="grid">${LESSONS.map(l=>{const ex=EXERCISES[l.n]||[];return`<a class="card" href="#lecon-${l.n}"><div class="top"><span class="num">Leçon ${l.n}</span><span class="pg">p. ${l.p}</span></div><p>${l.t.map(esc).join(' · ')}</p><span class="badge${ex.length?'':' soon'}">${ex.length?ex.length+' exercice'+(ex.length>1?'s':''):'à venir'}</span></a>`}).join('')}
+  <a class="card final" href="#test-final"><div class="top"><span class="num" style="color:inherit">Test final</span><span class="pg">p. 293</span></div><p>Leçons 1 à 18 : every exercise on the site, mixed together.</p></a></div>`;
+}
+
+function lesson(n){
+  const l=LESSONS.find(x=>x.n===n);if(!l)return home();
+  const ex=EXERCISES[n]||[],used=new Set(ex.map(e=>e.topic));
+  document.title=`Leçon ${n} · Learn French with Yurko`;
+  app.innerHTML=`<a class="back" href="#">← Sommaire</a><section class="lesson"><h1>Leçon ${n}</h1>
+  <ul class="topics">${l.t.map(t=>`<li class="chip${used.has(t)?' has':''}" data-say="${esc(t.toLowerCase().replace(/\s*\/\s*/g,', ').replace(/[\[\]]/g,''))}" tabindex="0">${esc(t)}</li>`).join('')}</ul>
+  ${ex.length?'<div id="quiz"></div>':`<div class="empty"><h2>Exercices à venir</h2><p>Nothing here yet for this lesson.</p></div>`}
+  ${NOTES[n]?`<div class="notes"><h2>Petits rappels</h2><ul>${NOTES[n].map(s=>`<li>${s.replace(/<i>(.*?)<\/i>/g,(m,t)=>`<i data-say="${t}" tabindex="0">${t}</i>`)}</li>`).join('')}</ul></div>`:''}</section>`;
+  if(ex.length)quiz(document.getElementById('quiz'),ex);
+}
+
+function finalTest(){
+  document.title='Test final · Learn French with Yurko';
+  app.innerHTML=`<a class="back" href="#">← Sommaire</a><section class="lesson"><h1>Test final</h1><p class="best" style="margin:-6px 0 18px">Leçons 1 à 18, mixed. New lessons join this test automatically.</p><div id="quiz"></div></section>`;
+  quiz(document.getElementById('quiz'),[FINAL]);
+}
+
+function quiz(root,list){
+  let cur=list[0],qs=[];
+  root.innerHTML=`${list.length>1?`<div class="extabs">${list.map((e,i)=>`<button class="extab" data-i="${i}" aria-pressed="${i===0}">${esc(e.title)}</button>`).join('')}</div>`:''}
+  <div class="bar"><label for="cnt">Questions</label><select id="cnt"><option>10</option><option selected>20</option><option value="999">Toutes</option></select><button class="new" id="new">Nouveau test</button><span class="best" id="best"></span></div>
+  <div class="score" id="score"><span class="big" id="pts"></span><div class="meter"><i id="fill"></i></div><span id="msg"></span></div>
+  <ol class="qs" id="list"></ol>
+  <div class="actions"><button class="check" id="chk">Vérifier</button><button class="ghost" id="show">Voir les réponses</button></div>`;
+  const $=s=>root.querySelector(s);
+  const showBest=()=>{const b=store.get('best:'+cur.id);$('#best').textContent=b!=null?`Meilleur score : ${b}%`:''};
+  function build(){
+    const bank=cur.make();for(let i=bank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bank[i],bank[j]]=[bank[j],bank[i]]}
+    qs=bank.slice(0,+$('#cnt').value);
+    $('#list').innerHTML=qs.map((q,i)=>`<li data-i="${i}"><div class="q"><span class="n">${i+1}</span><span class="p">${q.p}</span>${q.s?`<button class="say" data-say="${esc(q.s)}" aria-label="Écouter">${SPK}</button>`:''}</div><div class="h">${esc(q.h)}</div><input autocomplete="off" autocapitalize="off" spellcheck="false"${q.d?' inputmode="numeric"':''} aria-label="Réponse ${i+1}"><div class="fb"></div></li>`).join('');
+    $('#score').classList.remove('on');showBest();
+  }
+  function check(){
+    let pts=0;
+    root.querySelectorAll('#list li').forEach((li,i)=>{const q=qs[i],v=li.querySelector('input').value,[r,why]=grade(q,v),fb=li.querySelector('.fb');li.className=r;
+      if(r==='ok'){pts++;fb.textContent='Bravo !'}
+      else if(r==='near'){pts+=.5;fb.textContent='Presque, '+why+q.a}
+      else fb.textContent=(v.trim()?'→ ':'Pas de réponse → ')+q.a;
+      if(q.f){fb.dataset.say=q.f;fb.tabIndex=0;fb.title='Écouter la réponse'}});
+    const pct=Math.round(pts/qs.length*100);
+    $('#pts').textContent=`${pts}/${qs.length}`;$('#fill').style.width=pct+'%';
+    $('#msg').textContent=pct===100?'Parfait !':pct>=80?'Très bien !':pct>=50?'Pas mal, continue !':'Courage, on recommence ?';
+    $('#score').classList.add('on');
+    const b=store.get('best:'+cur.id);if(b==null||pct>b)store.set('best:'+cur.id,pct);showBest();
+    $('#score').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  root.addEventListener('click',e=>{
+    const t=e.target.closest('.extab');
+    if(t){cur=list[+t.dataset.i];root.querySelectorAll('.extab').forEach(b=>b.setAttribute('aria-pressed',b===t));build()}
+  });
+  $('#new').addEventListener('click',build);$('#cnt').addEventListener('change',build);$('#chk').addEventListener('click',check);
+  $('#show').addEventListener('click',()=>root.querySelectorAll('#list li').forEach((li,i)=>{if(!li.className){li.className='near';const fb=li.querySelector('.fb');fb.textContent='Réponse : '+qs[i].a;if(qs[i].f){fb.dataset.say=qs[i].f;fb.tabIndex=0}}}));
+  $('#list').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const li=e.target.closest('li').nextElementSibling;li?li.querySelector('input').focus():$('#chk').focus()});
+  build();
+}
+
+/* ---------- pronunciation (browser's built-in French voice) ---------- */
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const TTS='speechSynthesis' in window;
+let frVoice=null,slow=store.get('slow')===true;
+// always Thomas: Premium > Enhanced > standard; any French voice only if Thomas isn't installed
+function pickVoice(){
+  const fr=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)),q=v=>/premium/i.test(v.name)?2:/enhanced|amélior/i.test(v.name)?1:0;
+  const th=fr.filter(x=>/thomas/i.test(x.name)).sort((a,b)=>q(b)-q(a));
+  frVoice=th[0]||fr.find(x=>x.lang.replace('_','-')==='fr-FR')||fr[0]||null;
+}
+if(TTS){pickVoice();speechSynthesis.addEventListener?.('voiceschanged',pickVoice);setTimeout(pickVoice,700)}else document.body.classList.add('nosound');
+function speak(text,btn){
+  if(!TTS||!text)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=slow?.6:.9;
+  if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}
+  speechSynthesis.speak(u);
+}
+const slowBtn=document.getElementById('slow');slowBtn.setAttribute('aria-pressed',slow);
+slowBtn.addEventListener('click',()=>{slow=!slow;store.set('slow',slow);slowBtn.setAttribute('aria-pressed',slow)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-say]');if(el)speak(el.dataset.say,el.classList.contains('say')?el:null)});
+document.addEventListener('keydown',e=>{const el=e.target.closest?.('[data-say]:not(.say)');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();speak(el.dataset.say)}});
+
+function route(){
+  const h=location.hash.slice(1),m=h.match(/^lecon-(\d+)$/);
+  if(m)lesson(+m[1]);else if(h==='test-final')finalTest();else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
